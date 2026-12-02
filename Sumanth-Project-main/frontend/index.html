@@ -1,0 +1,310 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Complaint Helpline</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <main class="hero">
+
+    <!-- TOP NAVIGATION -->
+    <header class="top-bar">
+
+      <div class="brand">
+        <div class="brand-icon">☎</div>
+
+        <div class="brand-copy">
+          <span class="brand-name">Complaint Helpline</span>
+          <span class="brand-subtitle">Citizen Grievance Assistance</span>
+        </div>
+      </div>
+
+      <div class="secure-badge">
+        <span class="dot"></span>
+        AI Assisted
+      </div>
+
+    </header>
+
+
+    <!-- MAIN CONTENT -->
+    <section class="hero-content">
+
+      <!-- LEFT SIDE -->
+      <div class="hero-text">
+
+        <div class="welcome-tag">
+          <span class="tag-line"></span>
+          24/7 Citizen Support
+        </div>
+
+        <h1>
+          Speak up.
+          <span>We'll listen.</span>
+        </h1>
+
+        <p class="hero-description">
+          Register your complaint through a simple voice conversation
+          with our AI assistant — in a language you are comfortable with.
+        </p>
+
+        <button id="open" class="big primary-btn">
+          <span class="phone-icon">☎</span>
+          <span>File a Complaint</span>
+          <span class="arrow">→</span>
+        </button>
+
+
+        <!-- TRUST POINTS -->
+        <div class="features">
+
+          <div class="feature">
+
+            <div class="feature-icon language-icon">
+              <span>文</span>
+              <span>अ</span>
+            </div>
+
+            <div>
+              <strong>Multiple Languages</strong>
+              <small>Choose the language you prefer</small>
+            </div>
+
+          </div>
+
+
+          <div class="feature">
+
+            <div class="feature-icon voice-icon">
+              <span>◉</span>
+            </div>
+
+            <div>
+              <strong>Voice Assisted</strong>
+              <small>Speak naturally with the assistant</small>
+            </div>
+
+          </div>
+
+
+          <div class="feature">
+
+            <div class="feature-icon secure-icon">
+              <span>✓</span>
+            </div>
+
+            <div>
+              <strong>Private & Secure</strong>
+              <small>Your information is protected</small>
+            </div>
+
+          </div>
+
+        </div>
+
+      </div>
+
+
+      <!-- RIGHT SIDE -->
+      <div class="hero-panel">
+
+        <div class="panel-label">
+          <span class="panel-status"></span>
+          READY TO LISTEN
+        </div>
+
+
+        <div class="assistant-visual">
+
+          <div class="visual-ring ring-one"></div>
+          <div class="visual-ring ring-two"></div>
+
+          <div class="assistant-circle">
+            <div class="headphones">
+              <span class="ear left-ear"></span>
+              <span class="headband"></span>
+              <span class="ear right-ear"></span>
+            </div>
+          </div>
+
+        </div>
+
+
+        <!-- WAVEFORM -->
+        <div class="sound-wave" aria-hidden="true">
+          <span></span>
+          <span></span>
+          <span></span>
+          <span></span>
+          <span></span>
+          <span></span>
+          <span></span>
+          <span></span>
+          <span></span>
+        </div>
+
+
+        <h2>Tell us what happened.</h2>
+
+        <p class="panel-description">
+          Start a conversation and describe your complaint
+          in your own words.
+        </p>
+
+
+        <div class="language-preview">
+
+          <span>English</span>
+          <span>हिन्दी</span>
+          <span>తెలుగు</span>
+          <span>ಕನ್ನಡ</span>
+
+        </div>
+
+      </div>
+
+    </section>
+
+
+    <!-- FOOTER -->
+    <footer>
+
+      <div class="footer-line"></div>
+
+      <span>Complaint Helpline</span>
+
+      <span class="footer-separator">•</span>
+
+      <span>AI-powered citizen grievance assistance</span>
+
+    </footer>
+
+  </main>
+
+
+  <!-- =====================================================
+       CALL DIALOG
+       FUNCTIONAL STRUCTURE PRESERVED
+       ===================================================== -->
+
+  <dialog id="call">
+
+    <div class="call-container">
+
+      <header class="call-header">
+
+        <div class="call-title">
+
+          <div class="assistant-avatar">
+            <span>✦</span>
+          </div>
+
+          <div>
+            <h3>AI Complaint Assistant</h3>
+
+            <span id="status" aria-live="polite">
+              Ready to assist you
+            </span>
+          </div>
+
+        </div>
+
+
+        <div class="call-actions">
+
+          <select id="lang" aria-label="Language">
+            <option value="en-IN">English</option>
+            <option value="hi-IN">हिन्दी</option>
+            <option value="te-IN">తెలుగు</option>
+            <option value="ta-IN">தமிழ்</option>
+            <option value="kn-IN">ಕನ್ನಡ</option>
+          </select>
+
+          <button id="end" class="danger">
+            End Call
+          </button>
+
+        </div>
+
+      </header>
+
+
+      <div class="conversation-area">
+
+        <div class="conversation-title">
+
+          <span>Conversation</span>
+
+          <span class="live-indicator">
+            <i></i>
+            Live
+          </span>
+
+        </div>
+
+
+        <div id="log" aria-live="polite"></div>
+
+
+        <div class="empty-message">
+
+          <div class="empty-icon">
+            <span>◌</span>
+          </div>
+
+          <h3>Your conversation will appear here</h3>
+
+          <p>
+            Start the call and speak naturally with the AI assistant.
+          </p>
+
+        </div>
+
+      </div>
+
+
+      <div class="call-bottom">
+
+        <button id="start" class="big call-start">
+          <span>☎</span>
+          Start Call
+        </button>
+
+
+        <form id="reply" hidden>
+
+          <button
+            type="button"
+            id="mic"
+            title="Tap when done speaking"
+            aria-label="Done speaking">
+            🎤
+          </button>
+
+          <input
+            id="text"
+            autocomplete="off"
+            placeholder="Speak, or type your answer…">
+
+          <button type="submit">
+            Send
+            <span>➤</span>
+          </button>
+
+        </form>
+
+      </div>
+
+    </div>
+
+  </dialog>
+
+
+  <script src="app.js"></script>
+
+</body>
+</html>

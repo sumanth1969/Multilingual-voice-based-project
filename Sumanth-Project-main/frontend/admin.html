@@ -1,0 +1,1060 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <title>Complaints Admin</title>
+
+  <style>
+    /* ================================
+       ADMIN DASHBOARD - UI ONLY
+       Functionality is unchanged
+       ================================ */
+
+    :root {
+      --primary: #2563eb;
+      --primary-dark: #1d4ed8;
+      --background: #f4f7fb;
+      --card: #ffffff;
+      --text: #172033;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --header: #0f172a;
+      --success: #16a34a;
+      --shadow: 0 12px 35px rgba(15, 23, 42, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body.admin {
+      margin: 0;
+      min-height: 100vh;
+      font-family:
+        Inter,
+        ui-sans-serif,
+        system-ui,
+        -apple-system,
+        BlinkMacSystemFont,
+        "Segoe UI",
+        sans-serif;
+
+      background:
+        radial-gradient(circle at top right, rgba(37, 99, 235, 0.08), transparent 30%),
+        var(--background);
+
+      color: var(--text);
+    }
+
+    /* ================================
+       TOP HEADER
+       ================================ */
+
+    body.admin > header {
+      min-height: 82px;
+      padding: 0 6%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 30px;
+
+      background: var(--header);
+      color: white;
+
+      box-shadow: 0 4px 18px rgba(15, 23, 42, 0.15);
+    }
+
+    .brand-area {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .brand-icon {
+      width: 44px;
+      height: 44px;
+
+      display: grid;
+      place-items: center;
+
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.12);
+
+      font-size: 23px;
+    }
+
+    body.admin h1 {
+      margin: 0;
+      font-size: 1.45rem;
+      font-weight: 700;
+      letter-spacing: -0.3px;
+    }
+
+    .subtitle {
+      margin-top: 3px;
+      font-size: 0.82rem;
+      color: #94a3b8;
+    }
+
+    /* ================================
+       LOGIN AREA
+       ================================ */
+
+    #login {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin: 0;
+    }
+
+    #token {
+      width: 220px;
+      height: 42px;
+
+      padding: 0 14px;
+
+      border: 1px solid #475569;
+      border-radius: 9px;
+
+      background: #1e293b;
+      color: white;
+
+      outline: none;
+      font-size: 0.9rem;
+    }
+
+    #token::placeholder {
+      color: #94a3b8;
+    }
+
+    #token:focus {
+      border-color: #60a5fa;
+      box-shadow: 0 0 0 3px rgba(96, 165, 250, 0.15);
+    }
+
+    #login button {
+      height: 42px;
+      padding: 0 20px;
+
+      border: 0;
+      border-radius: 9px;
+
+      background: var(--primary);
+      color: white;
+
+      font-size: 0.9rem;
+      font-weight: 600;
+
+      cursor: pointer;
+
+      transition:
+        background 0.2s ease,
+        transform 0.2s ease;
+    }
+
+    #login button:hover {
+      background: var(--primary-dark);
+      transform: translateY(-1px);
+    }
+
+    /* ================================
+       MAIN CONTENT
+       ================================ */
+
+    body.admin::after {
+      content: "";
+      display: block;
+      height: 40px;
+    }
+
+    #msg {
+      width: min(1200px, 88%);
+      margin: 32px auto 18px;
+
+      padding: 18px 22px;
+
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+
+      box-shadow: var(--shadow);
+
+      color: var(--muted);
+      font-size: 0.95rem;
+      font-weight: 600;
+    }
+
+    /* ================================
+       TABLE CARD
+       ================================ */
+
+    .scroll {
+      width: min(1200px, 88%);
+      margin: 0 auto;
+
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+
+      box-shadow: var(--shadow);
+
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      min-width: 1050px;
+
+      border-collapse: collapse;
+
+      font-size: 0.9rem;
+    }
+
+    thead {
+      background: #f8fafc;
+    }
+
+    th {
+      padding: 16px 15px;
+
+      border-bottom: 1px solid var(--border);
+
+      color: #475569;
+
+      text-align: left;
+      font-size: 0.76rem;
+      font-weight: 700;
+
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+
+      white-space: nowrap;
+    }
+
+    td {
+      padding: 15px;
+
+      border-bottom: 1px solid #eef2f7;
+
+      color: #334155;
+
+      vertical-align: top;
+    }
+
+    tbody tr {
+      transition: background 0.15s ease;
+    }
+
+    tbody tr:hover {
+      background: #f8fbff;
+    }
+
+    tbody tr:last-child td {
+      border-bottom: 0;
+    }
+
+    /* ================================
+       COLUMN DETAILS
+       ================================ */
+
+    td:nth-child(2) {
+      color: var(--primary);
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    td:nth-child(3) {
+      font-weight: 600;
+      color: #1e293b;
+    }
+
+    td:nth-child(4) {
+      white-space: nowrap;
+    }
+
+    td:nth-child(7) {
+      font-weight: 600;
+      color: #475569;
+    }
+
+    td:nth-child(8) {
+      min-width: 250px;
+      line-height: 1.55;
+    }
+
+    /* ================================
+       SCROLLBAR
+       ================================ */
+
+    .scroll::-webkit-scrollbar {
+      height: 9px;
+    }
+
+    .scroll::-webkit-scrollbar-track {
+      background: #f1f5f9;
+    }
+
+    .scroll::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 10px;
+    }
+
+    .scroll::-webkit-scrollbar-thumb:hover {
+      background: #94a3b8;
+    }
+
+    /* ================================
+       RESPONSIVE DESIGN
+       ================================ */
+
+    @media (max-width: 760px) {
+
+      body.admin > header {
+        padding: 20px;
+        align-items: flex-start;
+        flex-direction: column;
+      }
+
+      #login {
+        width: 100%;
+      }
+
+      #token {
+        flex: 1;
+        width: auto;
+      }
+
+      #login button {
+        padding: 0 17px;
+      }
+
+      #msg,
+      .scroll {
+        width: calc(100% - 28px);
+      }
+
+      #msg {
+        margin-top: 22px;
+      }
+    }
+
+    @media (max-width: 480px) {
+
+      .brand-icon {
+        width: 40px;
+        height: 40px;
+      }
+
+      body.admin h1 {
+        font-size: 1.2rem;
+      }
+
+      .subtitle {
+        font-size: 0.75rem;
+      }
+
+      #login {
+        flex-direction: column;
+        align-items: stretch;
+      }
+
+      #token,
+      #login button {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+
+<body class="admin">
+
+  <!-- ================================
+       HEADER
+       ================================ -->
+
+  <header>
+
+    <div class="brand-area">
+
+      <div class="brand-icon">☎</div>
+
+      <div>
+        <h1>Complaint Helpline</h1>
+        <div class="subtitle">
+          Citizen Grievance Management System
+        </div>
+      </div>
+
+    </div>
+
+    <form id="login">
+
+      <input
+        id="token"
+        type="password"
+        placeholder="Admin token"
+        required
+        aria-label="Admin token">
+
+      <button type="submit">
+        Load Complaints
+      </button>
+
+    </form>
+
+  </header>
+
+
+  <!-- ================================
+       COMPLAINT COUNT / MESSAGE
+       ================================ -->
+
+  <p id="msg"></p>
+
+
+  <!-- ================================
+       COMPLAINT TABLE
+       ================================ -->
+
+  <div class="scroll">
+
+    <table>
+
+      <thead>
+
+        <tr>
+          <th>Date</th>
+          <th>Reference</th>
+          <th>Name</th>
+          <th>Phone</th>
+          <th>Address</th>
+          <th>Aadhaar</th>
+          <th>Language</th>
+          <th>Problem</th>
+        </tr>
+
+      </thead>
+
+      <tbody id="rows"></tbody>
+
+    </table>
+
+  </div>
+
+
+  <!-- ================================
+       EXISTING FUNCTIONALITY
+       UNCHANGED
+       ================================ -->
+
+  <script>
+    const $ = id => document.getElementById(id);
+
+    try {
+      $('token').value = sessionStorage.getItem('token') || '';
+    } catch {}
+
+    async function load() {
+      const token = $('token').value;
+
+      const res = await fetch('/api/complaints', {
+        headers: { 'x-admin-token': token }
+      });
+
+      if (!res.ok)
+        return $('msg').textContent =
+          res.status === 401
+            ? 'Wrong token.'
+            : 'Failed to load.';
+
+      try {
+        sessionStorage.setItem('token', token);
+      } catch {}
+
+      const list = await res.json();
+
+      $('msg').textContent = `${list.length} complaint(s)`;
+
+      $('rows').replaceChildren(
+        ...list.map(c => {
+
+          const tr = document.createElement('tr');
+
+          for (const v of [
+            new Date(c.createdAt).toLocaleString(),
+            c.ref,
+            c.name,
+            c.phone,
+            c.address,
+            c.aadhaar,
+            c.language,
+            c.problem
+          ]) {
+            tr.insertCell().textContent = v ?? '';
+          }
+
+          return tr;
+        })
+      );
+    }
+
+    $('login').onsubmit = e => {
+      e.preventDefault();
+      load();
+    };
+
+    if ($('token').value) load();
+  </script>
+<!-- ================= OFFICIAL REPORT MODAL ================= -->
+<style>
+  table tbody tr { cursor: pointer; }
+  table tbody tr:hover { background-color: #f1f5f9 !important; }
+
+  #reportOverlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.72);
+    z-index: 9999;
+    justify-content: center;
+    align-items: flex-start;
+    padding: 28px 16px;
+    overflow-y: auto;
+    box-sizing: border-box;
+  }
+
+  #reportBox, #reportBox * {
+    box-sizing: border-box;
+  }
+
+  #reportBox {
+    background: #ffffff;
+    color: #0f172a;
+    width: 100%;
+    max-width: 720px;
+    margin: auto;
+    border-radius: 10px;
+    padding: 32px 36px;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+    font-family: "Segoe UI", Arial, sans-serif;
+  }
+
+  .rep-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 12px;
+    border-bottom: 2px solid #0f172a;
+    padding-bottom: 14px;
+    margin-bottom: 18px;
+  }
+
+  .rep-header h2 { margin: 0; font-size: 19px; color: #0f172a; letter-spacing: 0.3px; }
+  .rep-header p { margin: 4px 0 0; font-size: 12px; color: #475569; }
+
+  .rep-badge {
+    background: #eff6ff;
+    color: #1d4ed8;
+    border: 1px solid #bfdbfe;
+    padding: 6px 12px;
+    border-radius: 6px;
+    font-weight: 700;
+    font-size: 13px;
+    white-space: nowrap;
+  }
+
+  .rep-section-title {
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    color: #1e293b;
+    background: #f1f5f9;
+    padding: 6px 10px;
+    border-left: 4px solid #2563eb;
+    margin: 16px 0 8px;
+  }
+
+  .rep-grid {
+    border: 1px solid #e2e8f0;
+    border-radius: 6px;
+    overflow: hidden;
+    font-size: 14px;
+  }
+
+  .rep-row {
+    display: grid;
+    grid-template-columns: 32% 68%;
+    border-bottom: 1px solid #e2e8f0;
+  }
+
+  .rep-row:last-child { border-bottom: none; }
+
+  .rep-label {
+    padding: 9px 12px;
+    font-weight: 600;
+    color: #334155;
+    background: #f8fafc;
+    border-right: 1px solid #e2e8f0;
+  }
+
+  .rep-val {
+    padding: 9px 12px;
+    color: #0f172a;
+    background: #ffffff;
+    word-break: break-word;
+  }
+
+  .rep-problem-box {
+    border: 1px solid #cbd5e1;
+    background: #f8fafc;
+    color: #0f172a;
+    padding: 14px;
+    border-radius: 6px;
+    font-size: 14px;
+    line-height: 1.6;
+    min-height: 56px;
+  }
+
+  .rep-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 16px;
+    margin-top: 28px;
+    padding-top: 14px;
+    border-top: 1px dashed #cbd5e1;
+    font-size: 12px;
+    color: #475569;
+  }
+
+  .rep-sign { text-align: right; }
+  .rep-sign .line {
+    width: 170px;
+    border-top: 1px solid #0f172a;
+    margin: 0 0 4px auto;
+  }
+
+  .rep-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: 20px;
+  }
+
+  .rep-btn {
+    padding: 9px 18px;
+    border-radius: 6px;
+    border: none;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  .rep-btn-print { background: #2563eb; color: #fff; }
+  .rep-btn-close { background: #e2e8f0; color: #0f172a; }
+
+  /* Print ONLY the official report cleanly */
+  @media print {
+    body * { visibility: hidden; }
+    #reportOverlay, #reportOverlay * { visibility: visible; }
+    #reportOverlay {
+      position: absolute;
+      inset: 0;
+      background: #fff;
+      padding: 0;
+      display: block !important;
+      overflow: visible;
+    }
+    #reportBox {
+      box-shadow: none;
+      max-width: 100%;
+      padding: 10px;
+      margin: 0;
+    }
+    .rep-actions { display: none !important; }
+  }
+</style>
+
+<div id="reportOverlay">
+  <div id="reportBox">
+    <div class="rep-header">
+      <div>
+        <h2>OFFICIAL CITIZEN GRIEVANCE REPORT</h2>
+        <p>Complaint Helpline • AI-Assisted Citizen Grievance Management System</p>
+      </div>
+      <div class="rep-badge">
+        REF: <span id="r-ref"></span>
+      </div>
+    </div>
+
+    <div class="rep-section-title">1. Registration Summary</div>
+    <div class="rep-grid">
+      <div class="rep-row">
+        <div class="rep-label">Reference Number</div>
+        <div class="rep-val" id="r-ref-2"></div>
+      </div>
+      <div class="rep-row">
+        <div class="rep-label">Date &amp; Time Filed</div>
+        <div class="rep-val" id="r-date"></div>
+      </div>
+      <div class="rep-row">
+        <div class="rep-label">Preferred Language</div>
+        <div class="rep-val" id="r-lang"></div>
+      </div>
+      <div class="rep-row">
+        <div class="rep-label">Current Status</div>
+        <div class="rep-val"><strong>Registered / Pending Review</strong></div>
+      </div>
+    </div>
+
+    <div class="rep-section-title">2. Complainant Details</div>
+    <div class="rep-grid">
+      <div class="rep-row">
+        <div class="rep-label">Full Name</div>
+        <div class="rep-val" id="r-name"></div>
+      </div>
+      <div class="rep-row">
+        <div class="rep-label">Contact Number</div>
+        <div class="rep-val" id="r-phone"></div>
+      </div>
+      <div class="rep-row">
+        <div class="rep-label">Aadhaar (Masked)</div>
+        <div class="rep-val" id="r-aadhaar"></div>
+      </div>
+      <div class="rep-row">
+        <div class="rep-label">Residential Address</div>
+        <div class="rep-val" id="r-address"></div>
+      </div>
+    </div>
+
+    <div class="rep-section-title">3. Grievance Description</div>
+    <div class="rep-problem-box" id="r-problem"></div>
+
+    <div class="rep-footer">
+      <div>
+        <strong>Verification:</strong> Digitally logged via Multilingual AI Voice Helpline.<br>
+        This is a system-generated official acknowledgement report.
+      </div>
+      <div class="rep-sign">
+        <div class="line"></div>
+        <strong>Authorized Officer</strong><br>
+        Grievance Redressal Cell
+      </div>
+    </div>
+
+    <div class="rep-actions">
+      <button type="button" class="rep-btn rep-btn-close" onclick="closeReport()">Close</button>
+      <button type="button" class="rep-btn rep-btn-print" onclick="window.print()">Print / Save as PDF</button>
+    </div>
+  </div>
+</div>
+
+<script>
+  document.addEventListener("click", function (e) {
+    const row = e.target.closest("tbody tr");
+    if (!row) return;
+
+    const cells = row.querySelectorAll("td");
+    if (cells.length < 8) return;
+
+    document.getElementById("r-date").innerText    = cells[0].innerText.trim();
+    document.getElementById("r-ref").innerText     = cells[1].innerText.trim();
+    document.getElementById("r-ref-2").innerText   = cells[1].innerText.trim();
+    document.getElementById("r-name").innerText    = cells[2].innerText.trim();
+    document.getElementById("r-phone").innerText   = cells[3].innerText.trim();
+    document.getElementById("r-address").innerText = cells[4].innerText.trim();
+    document.getElementById("r-aadhaar").innerText = cells[5].innerText.trim();
+    document.getElementById("r-lang").innerText    = cells[6].innerText.trim();
+    document.getElementById("r-problem").innerText = cells[7].innerText.trim();
+
+    document.getElementById("reportOverlay").style.display = "flex";
+  });
+
+  function closeReport() {
+    document.getElementById("reportOverlay").style.display = "none";
+  }
+
+  document.getElementById("reportOverlay").addEventListener("click", function (e) {
+    if (e.target === this) closeReport();
+  });
+</script>
+<!-- ================= END OFFICIAL REPORT MODAL ================= --><!-- ================= OFFICIAL REPORT MODAL ================= -->
+<style>
+  table tbody tr { cursor: pointer; }
+  table tbody tr:hover { background-color: #f1f5f9 !important; }
+
+  #reportOverlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.72);
+    z-index: 9999;
+    justify-content: center;
+    align-items: flex-start;
+    padding: 28px 16px;
+    overflow-y: auto;
+    box-sizing: border-box;
+  }
+
+  #reportBox, #reportBox * {
+    box-sizing: border-box;
+  }
+
+  #reportBox {
+    background: #ffffff;
+    color: #0f172a;
+    width: 100%;
+    max-width: 720px;
+    margin: auto;
+    border-radius: 10px;
+    padding: 32px 36px;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+    font-family: "Segoe UI", Arial, sans-serif;
+  }
+
+  .rep-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 12px;
+    border-bottom: 2px solid #0f172a;
+    padding-bottom: 14px;
+    margin-bottom: 18px;
+  }
+
+  .rep-header h2 { margin: 0; font-size: 19px; color: #0f172a; letter-spacing: 0.3px; }
+  .rep-header p { margin: 4px 0 0; font-size: 12px; color: #475569; }
+
+  .rep-badge {
+    background: #eff6ff;
+    color: #1d4ed8;
+    border: 1px solid #bfdbfe;
+    padding: 6px 12px;
+    border-radius: 6px;
+    font-weight: 700;
+    font-size: 13px;
+    white-space: nowrap;
+  }
+
+  .rep-section-title {
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    color: #1e293b;
+    background: #f1f5f9;
+    padding: 6px 10px;
+    border-left: 4px solid #2563eb;
+    margin: 16px 0 8px;
+  }
+
+  .rep-grid {
+    border: 1px solid #e2e8f0;
+    border-radius: 6px;
+    overflow: hidden;
+    font-size: 14px;
+  }
+
+  .rep-row {
+    display: grid;
+    grid-template-columns: 32% 68%;
+    border-bottom: 1px solid #e2e8f0;
+  }
+
+  .rep-row:last-child { border-bottom: none; }
+
+  .rep-label {
+    padding: 9px 12px;
+    font-weight: 600;
+    color: #334155;
+    background: #f8fafc;
+    border-right: 1px solid #e2e8f0;
+  }
+
+  .rep-val {
+    padding: 9px 12px;
+    color: #0f172a;
+    background: #ffffff;
+    word-break: break-word;
+  }
+
+  .rep-problem-box {
+    border: 1px solid #cbd5e1;
+    background: #f8fafc;
+    color: #0f172a;
+    padding: 14px;
+    border-radius: 6px;
+    font-size: 14px;
+    line-height: 1.6;
+    min-height: 56px;
+  }
+
+  .rep-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 16px;
+    margin-top: 28px;
+    padding-top: 14px;
+    border-top: 1px dashed #cbd5e1;
+    font-size: 12px;
+    color: #475569;
+  }
+
+  .rep-sign { text-align: right; }
+  .rep-sign .line {
+    width: 170px;
+    border-top: 1px solid #0f172a;
+    margin: 0 0 4px auto;
+  }
+
+  .rep-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: 20px;
+  }
+
+  .rep-btn {
+    padding: 9px 18px;
+    border-radius: 6px;
+    border: none;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  .rep-btn-print { background: #2563eb; color: #fff; }
+  .rep-btn-close { background: #e2e8f0; color: #0f172a; }
+
+  /* Print ONLY the official report cleanly */
+  @media print {
+    body * { visibility: hidden; }
+    #reportOverlay, #reportOverlay * { visibility: visible; }
+    #reportOverlay {
+      position: absolute;
+      inset: 0;
+      background: #fff;
+      padding: 0;
+      display: block !important;
+      overflow: visible;
+    }
+    #reportBox {
+      box-shadow: none;
+      max-width: 100%;
+      padding: 10px;
+      margin: 0;
+    }
+    .rep-actions { display: none !important; }
+  }
+</style>
+
+<div id="reportOverlay">
+  <div id="reportBox">
+    <div class="rep-header">
+      <div>
+        <h2>OFFICIAL CITIZEN GRIEVANCE REPORT</h2>
+        <p>Complaint Helpline • AI-Assisted Citizen Grievance Management System</p>
+      </div>
+      <div class="rep-badge">
+        REF: <span id="r-ref"></span>
+      </div>
+    </div>
+
+    <div class="rep-section-title">1. Registration Summary</div>
+    <div class="rep-grid">
+      <div class="rep-row">
+        <div class="rep-label">Reference Number</div>
+        <div class="rep-val" id="r-ref-2"></div>
+      </div>
+      <div class="rep-row">
+        <div class="rep-label">Date &amp; Time Filed</div>
+        <div class="rep-val" id="r-date"></div>
+      </div>
+      <div class="rep-row">
+        <div class="rep-label">Preferred Language</div>
+        <div class="rep-val" id="r-lang"></div>
+      </div>
+      <div class="rep-row">
+        <div class="rep-label">Current Status</div>
+        <div class="rep-val"><strong>Registered / Pending Review</strong></div>
+      </div>
+    </div>
+
+    <div class="rep-section-title">2. Complainant Details</div>
+    <div class="rep-grid">
+      <div class="rep-row">
+        <div class="rep-label">Full Name</div>
+        <div class="rep-val" id="r-name"></div>
+      </div>
+      <div class="rep-row">
+        <div class="rep-label">Contact Number</div>
+        <div class="rep-val" id="r-phone"></div>
+      </div>
+      <div class="rep-row">
+        <div class="rep-label">Aadhaar (Masked)</div>
+        <div class="rep-val" id="r-aadhaar"></div>
+      </div>
+      <div class="rep-row">
+        <div class="rep-label">Residential Address</div>
+        <div class="rep-val" id="r-address"></div>
+      </div>
+    </div>
+
+    <div class="rep-section-title">3. Grievance Description</div>
+    <div class="rep-problem-box" id="r-problem"></div>
+
+    <div class="rep-footer">
+      <div>
+        <strong>Verification:</strong> Digitally logged via Multilingual AI Voice Helpline.<br>
+        This is a system-generated official acknowledgement report.
+      </div>
+      <div class="rep-sign">
+        <div class="line"></div>
+        <strong>Authorized Officer</strong><br>
+        Grievance Redressal Cell
+      </div>
+    </div>
+
+    <div class="rep-actions">
+      <button type="button" class="rep-btn rep-btn-close" onclick="closeReport()">Close</button>
+      <button type="button" class="rep-btn rep-btn-print" onclick="window.print()">Print / Save as PDF</button>
+    </div>
+  </div>
+</div>
+
+<script>
+  document.addEventListener("click", function (e) {
+    const row = e.target.closest("tbody tr");
+    if (!row) return;
+
+    const cells = row.querySelectorAll("td");
+    if (cells.length < 8) return;
+
+    document.getElementById("r-date").innerText    = cells[0].innerText.trim();
+    document.getElementById("r-ref").innerText     = cells[1].innerText.trim();
+    document.getElementById("r-ref-2").innerText   = cells[1].innerText.trim();
+    document.getElementById("r-name").innerText    = cells[2].innerText.trim();
+    document.getElementById("r-phone").innerText   = cells[3].innerText.trim();
+    document.getElementById("r-address").innerText = cells[4].innerText.trim();
+    document.getElementById("r-aadhaar").innerText = cells[5].innerText.trim();
+    document.getElementById("r-lang").innerText    = cells[6].innerText.trim();
+    document.getElementById("r-problem").innerText = cells[7].innerText.trim();
+
+    document.getElementById("reportOverlay").style.display = "flex";
+  });
+
+  function closeReport() {
+    document.getElementById("reportOverlay").style.display = "none";
+  }
+
+  document.getElementById("reportOverlay").addEventListener("click", function (e) {
+    if (e.target === this) closeReport();
+  });
+</script>
+<!-- ================= END OFFICIAL REPORT MODAL ================= -->
+</body>
+</html>
